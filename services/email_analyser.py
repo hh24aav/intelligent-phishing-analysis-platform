@@ -3,11 +3,13 @@ def analyse_email(email_text):
     reasons = []
 
     suspicious_words = [
-        "verify",
         "urgent",
+        "verify",
         "password",
+        "account suspended",
         "click here",
-        "account suspended"
+        "immediately",
+        "confirm"
     ]
 
     for word in suspicious_words:
@@ -15,7 +17,7 @@ def analyse_email(email_text):
         if word in email_text.lower():
 
             reasons.append(
-                f"Suspicious phrase: {word}"
+                f"Suspicious phrase detected: {word}"
             )
 
     return reasons
