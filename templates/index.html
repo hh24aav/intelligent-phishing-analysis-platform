@@ -12,27 +12,39 @@
 
 <body>
 
-<h1>
-Intelligent Phishing Analysis and Detection Platform
-</h1>
+    <h1>
+        Intelligent Phishing Analysis and Detection Platform
+    </h1>
 
-<form method="POST">
+    <p>
+        Analyse suspicious URLs and identify potential
+        phishing indicators.
+    </p>
 
-    <input
-        type="text"
-        name="url"
-        placeholder="Enter URL"
-        size="60">
+    <form method="POST">
 
-    <button type="submit">
-        Analyse
-    </button>
+        <input
+            type="text"
+            name="url"
+            placeholder="Enter URL"
+            size="60"
+            required>
 
-</form>
+        <button type="submit">
+            Analyse
+        </button>
 
-<br>
+    </form>
 
-{{ result|safe }}
+    <br>
+
+    {{ result|safe }}
+
+    <br><br>
+
+    <a href="/history">
+        View Scan History
+    </a>
 
 </body>
 
