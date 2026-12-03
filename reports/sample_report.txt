@@ -1,0 +1,20 @@
+Phishing Analysis Report
+
+URL:
+https://paypal-login-update.com
+
+Risk Score:
+75
+
+Risk Level:
+HIGH
+
+Findings:
+
+- Suspicious keyword detected
+- Hyphen detected
+- Long URL detected
+
+Recommendation:
+
+Do not enter credentials until legitimacy has been verified.
