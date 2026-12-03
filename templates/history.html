@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>
+        Scan History
+    </title>
+
+</head>
+
+<body>
+
+    <h1>
+        Scan History
+    </h1>
+
+    <table border="1">
+
+        <tr>
+
+            <th>ID</th>
+
+            <th>URL</th>
+
+            <th>Score</th>
+
+            <th>Risk Level</th>
+
+            <th>Date</th>
+
+        </tr>
+
+        {{ history_rows|safe }}
+
+    </table>
+
+</body>
+
+</html>
