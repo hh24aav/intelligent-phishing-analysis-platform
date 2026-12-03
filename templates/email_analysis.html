@@ -1,0 +1,49 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+    <title>
+        Email Analysis
+    </title>
+
+</head>
+
+<body>
+
+<h1>
+Email Phishing Analysis
+</h1>
+
+<form method="POST">
+
+<textarea
+
+    name="email"
+
+    rows="10"
+
+    cols="80"
+
+    placeholder="Paste suspicious email here">
+
+</textarea>
+
+<br><br>
+
+<button type="submit">
+
+Analyse Email
+
+</button>
+
+</form>
+
+<br>
+
+{{ result|safe }}
+
+</body>
+
+</html>
