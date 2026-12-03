@@ -1,16 +1,13 @@
 def calculate_risk(reasons):
 
-    score = len(reasons) * 15
+    score = 0
 
-    score = min(score, 100)
+    for reason in reasons:
 
-    if score >= 60:
-        level = "HIGH"
+        score += 10
 
-    elif score >= 30:
-        level = "MEDIUM"
+    if score > 100:
 
-    else:
-        level = "LOW"
+        score = 100
 
-    return score, level
+    return score
