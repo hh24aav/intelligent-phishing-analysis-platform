@@ -1,0 +1,13 @@
+PHISHING ANALYSIS REPORT
+
+Input:
+
+Risk Score:
+
+Risk Level:
+
+Findings:
+
+Recommendations:
+
+Analysis Date:
