@@ -1,14 +1,32 @@
-def get_recommendations():
+def get_recommendations(risk_level):
+
+    if risk_level == "HIGH":
+
+        return [
+
+            "Do not enter credentials.",
+
+            "Avoid clicking links.",
+
+            "Close the website immediately.",
+
+            "Verify through official channels."
+        ]
+
+    elif risk_level == "MEDIUM":
+
+        return [
+
+            "Exercise caution.",
+
+            "Verify the sender.",
+
+            "Inspect the URL carefully."
+        ]
 
     return [
 
-        "Do not enter credentials on suspicious websites.",
+        "No major indicators detected.",
 
-        "Verify website domains carefully.",
-
-        "Contact organisations directly rather than using links in emails.",
-
-        "Enable multi-factor authentication where possible.",
-
-        "Report suspicious messages to the relevant provider."
+        "Continue to remain vigilant."
     ]
