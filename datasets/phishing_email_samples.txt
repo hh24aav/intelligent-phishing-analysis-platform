@@ -1,0 +1,19 @@
+URGENT:
+Your account has been suspended.
+Verify now to prevent closure.
+
+Click here immediately.
+
+---
+
+Security Alert
+
+Your password expires today.
+
+Confirm your password here.
+
+---
+
+Bank Verification Required
+
+Update your information immediately.
