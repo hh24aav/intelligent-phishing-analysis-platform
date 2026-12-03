@@ -2,22 +2,32 @@ def analyse_website(url):
 
     reasons = []
 
-    if "login" in url.lower():
+    suspicious_words = [
+        "login",
+        "secure",
+        "verify",
+        "account",
+        "update"
+    ]
+
+    for word in suspicious_words:
+
+        if word in url.lower():
+
+            reasons.append(
+                f"Suspicious keyword detected: {word}"
+            )
+
+    if "-" in url:
 
         reasons.append(
-            "Login-related keyword detected"
-        )
-
-    if "secure" in url.lower():
-
-        reasons.append(
-            "Secure keyword detected"
+            "Multiple hyphens detected"
         )
 
     if len(url) > 40:
 
         reasons.append(
-            "Excessive URL length"
+            "Long URL detected"
         )
 
     return reasons
