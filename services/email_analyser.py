@@ -1,29 +1,35 @@
+from services.phishing_patterns import (
+    URGENCY_PHRASES,
+    CREDENTIAL_REQUESTS
+)
+
+
 def analyse_email(email_text):
 
     reasons = []
 
     score = 0
 
-    suspicious_phrases = [
-        "verify",
-        "urgent",
-        "click here",
-        "password",
-        "account suspended",
-        "confirm",
-        "login",
-        "immediately",
-        "security alert"
-    ]
+    content = email_text.lower()
 
-    for phrase in suspicious_phrases:
+    for phrase in URGENCY_PHRASES:
 
-        if phrase in email_text.lower():
+        if phrase in content:
 
             reasons.append(
-                f"Suspicious phrase detected: {phrase}"
+                f"Urgency indicator: {phrase}"
             )
 
             score += 10
+
+    for phrase in CREDENTIAL_REQUESTS:
+
+        if phrase in content:
+
+            reasons.append(
+                f"Credential request: {phrase}"
+            )
+
+            score += 20
 
     return reasons, score
