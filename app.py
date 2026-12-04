@@ -21,22 +21,31 @@ def home():
 
         score, level = calculate_risk(reasons)
 
+        colour = "green"
+
+        if level == "MEDIUM":
+            colour = "orange"
+
+        elif level == "HIGH":
+            colour = "red"
+
         result = f"""
         <h2>Analysis Result</h2>
 
-        Risk Score: {score}/100
+        <p><strong>Risk Score:</strong> {score}/100</p>
 
-        <br><br>
+        <p>
+            <strong>Risk Level:</strong>
+            <span style="color:{colour}; font-weight:bold;">
+                {level}
+            </span>
+        </p>
 
-        Risk Level: {level}
+        <h3>Indicators Found</h3>
 
-        <br><br>
-
-        Reasons:
-
-        <br>
-
-        {'<br>'.join(reasons)}
+        <ul>
+            {''.join([f'<li>{reason}</li>' for reason in reasons])}
+        </ul>
         """
 
     return render_template(

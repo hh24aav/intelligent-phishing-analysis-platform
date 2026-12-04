@@ -2,17 +2,6 @@ def analyse_url(url):
 
     reasons = []
 
-    suspicious_words = [
-        "login",
-        "verify",
-        "secure",
-        "account",
-        "update",
-        "password",
-        "banking",
-        "confirm"
-    ]
-
     if len(url) > 30:
 
         reasons.append(
@@ -24,6 +13,19 @@ def analyse_url(url):
         reasons.append(
             "Hyphen detected in URL"
         )
+
+    suspicious_words = [
+
+        "login",
+        "verify",
+        "secure",
+        "account",
+        "update",
+        "password",
+        "banking",
+        "confirm"
+
+    ]
 
     for word in suspicious_words:
 
