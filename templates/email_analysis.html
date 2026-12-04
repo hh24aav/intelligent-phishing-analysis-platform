@@ -1,49 +1,56 @@
 <!DOCTYPE html>
-
 <html>
 
 <head>
 
-    <title>
-        Email Analysis
-    </title>
+    <title>Email Analysis</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 
 </head>
 
 <body>
 
-<h1>
-Email Phishing Analysis
-</h1>
+<div class="container">
 
-<form method="POST">
+    <h1>📧 Email Analysis</h1>
 
-<textarea
+    <div class="nav">
 
-    name="email"
+        <a href="/">URL Analysis</a>
+        <a href="/email">Email Analysis</a>
+        <a href="/website">Website Analysis</a>
+        <a href="/history">History</a>
+        <a href="/dashboard">Dashboard</a>
 
-    rows="10"
+    </div>
 
-    cols="80"
+    <form method="POST">
 
-    placeholder="Paste suspicious email here">
+        <textarea
+            name="email"
+            rows="12"
+            cols="80"
+            placeholder="Paste suspicious email here"></textarea>
 
-</textarea>
+        <br><br>
 
-<br><br>
+        <button type="submit">
 
-<button type="submit">
+            Analyse Email
 
-Analyse Email
+        </button>
 
-</button>
+    </form>
 
-</form>
+    <div class="result-box">
 
-<br>
+        {{ result|safe }}
 
-{{ result|safe }}
+    </div>
+
+</div>
 
 </body>
-
 </html>

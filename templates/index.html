@@ -1,5 +1,4 @@
 <!DOCTYPE html>
-
 <html>
 
 <head>
@@ -15,40 +14,49 @@
 
 <body>
 
-    <div class="container">
+<div class="container">
 
-        <h1>
-            🛡️ Intelligent Phishing Analysis Platform
-        </h1>
+    <h1>
+        🛡️ Intelligent Phishing Analysis Platform
+    </h1>
 
-        <p>
-            Analyse suspicious URLs and detect potential phishing indicators.
-        </p>
+    <p>
+        Analyse suspicious URLs for phishing indicators.
+    </p>
 
-        <form method="POST">
+    <div class="nav">
 
-            <input
-                type="text"
-                name="url"
-                placeholder="Enter URL"
-                required>
-
-            <button type="submit">
-
-                Analyse
-
-            </button>
-
-        </form>
-
-        <div class="result-box">
-
-            {{ result|safe }}
-
-        </div>
+        <a href="/">URL Analysis</a>
+        <a href="/email">Email Analysis</a>
+        <a href="/website">Website Analysis</a>
+        <a href="/history">History</a>
+        <a href="/dashboard">Dashboard</a>
 
     </div>
 
-</body>
+    <form method="POST">
 
+        <input
+            type="text"
+            name="url"
+            placeholder="Enter URL"
+            required>
+
+        <button type="submit">
+
+            Analyse
+
+        </button>
+
+    </form>
+
+    <div class="result-box">
+
+        {{ result|safe }}
+
+    </div>
+
+</div>
+
+</body>
 </html>

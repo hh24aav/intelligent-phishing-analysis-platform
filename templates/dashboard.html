@@ -1,37 +1,44 @@
 <!DOCTYPE html>
-
 <html>
 
 <head>
 
-<title>
-Dashboard
-</title>
+<title>Dashboard</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
 
 </head>
 
 <body>
 
-<h1>
-System Dashboard
-</h1>
+<div class="container">
 
-<h2>
-Statistics
-</h2>
+<h1>📊 Dashboard</h1>
 
-<ul>
+<div class="nav">
 
-<li>Total Scans</li>
+<a href="/">URL Analysis</a>
+<a href="/email">Email Analysis</a>
+<a href="/website">Website Analysis</a>
+<a href="/history">History</a>
+<a href="/dashboard">Dashboard</a>
 
-<li>High Risk Scans</li>
+</div>
 
-<li>Medium Risk Scans</li>
+<div class="card">
 
-<li>Low Risk Scans</li>
+<p>Total Scans: Coming Soon</p>
 
-</ul>
+<p>High Risk Scans: Coming Soon</p>
+
+<p>Medium Risk Scans: Coming Soon</p>
+
+<p>Low Risk Scans: Coming Soon</p>
+
+</div>
+
+</div>
 
 </body>
-
 </html>

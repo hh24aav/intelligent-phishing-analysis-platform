@@ -5,17 +5,15 @@ body {
     font-family: Arial, sans-serif;
 
     margin: 0;
-
-    padding: 0;
 }
 
 .container {
 
-    width: 80%;
+    width: 85%;
 
-    max-width: 900px;
+    max-width: 1100px;
 
-    margin: 50px auto;
+    margin: 40px auto;
 
     background: white;
 
@@ -23,17 +21,12 @@ body {
 
     border-radius: 10px;
 
-    box-shadow: 0px 0px 15px rgba(0,0,0,0.1);
+    box-shadow: 0 0 15px rgba(0,0,0,0.1);
 }
 
 h1 {
 
     color: #1e40af;
-}
-
-p {
-
-    color: #555;
 }
 
 input {
@@ -42,7 +35,16 @@ input {
 
     padding: 12px;
 
+    border-radius: 5px;
+
     border: 1px solid #ccc;
+}
+
+textarea {
+
+    width: 100%;
+
+    padding: 12px;
 
     border-radius: 5px;
 }
@@ -51,7 +53,7 @@ button {
 
     padding: 12px 20px;
 
-    background-color: #2563eb;
+    background: #2563eb;
 
     color: white;
 
@@ -64,16 +66,41 @@ button {
 
 button:hover {
 
-    background-color: #1d4ed8;
+    background: #1d4ed8;
 }
 
 .result-box {
 
-    margin-top: 25px;
+    margin-top: 20px;
 
     padding: 20px;
 
-    background-color: #f8fafc;
+    background: #f8fafc;
 
-    border-left: 5px solid #2563eb;
+    border-left: 4px solid #2563eb;
+}
+
+.nav {
+
+    margin-bottom: 25px;
+}
+
+.nav a {
+
+    margin-right: 20px;
+
+    text-decoration: none;
+
+    color: #2563eb;
+
+    font-weight: bold;
+}
+
+.card {
+
+    background: #f8fafc;
+
+    padding: 20px;
+
+    border-radius: 8px;
 }

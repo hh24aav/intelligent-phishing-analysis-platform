@@ -1,40 +1,36 @@
 <!DOCTYPE html>
-
 <html>
 
 <head>
 
-    <title>
-        Scan History
-    </title>
+<title>History</title>
+
+<link rel="stylesheet"
+href="{{ url_for('static', filename='css/style.css') }}">
 
 </head>
 
 <body>
 
-    <h1>
-        Scan History
-    </h1>
+<div class="container">
 
-    <table border="1">
+<h1>📜 Scan History</h1>
 
-        <tr>
+<div class="nav">
 
-            <th>ID</th>
+<a href="/">URL Analysis</a>
+<a href="/email">Email Analysis</a>
+<a href="/website">Website Analysis</a>
+<a href="/history">History</a>
+<a href="/dashboard">Dashboard</a>
 
-            <th>URL</th>
+</div>
 
-            <th>Score</th>
+<p>
+Database functionality will be connected next.
+</p>
 
-            <th>Risk Level</th>
-
-            <th>Date</th>
-
-        </tr>
-
-        {{ history_rows|safe }}
-
-    </table>
+</div>
 
 </body>
 
