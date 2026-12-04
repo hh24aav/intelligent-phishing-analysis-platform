@@ -10,4 +10,16 @@ def calculate_risk(reasons):
 
         score = 100
 
-    return score
+    if score >= 60:
+
+        level = "HIGH"
+
+    elif score >= 30:
+
+        level = "MEDIUM"
+
+    else:
+
+        level = "LOW"
+
+    return score, level

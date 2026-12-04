@@ -7,6 +7,7 @@ from services.risk_engine import calculate_risk
 
 app = Flask(__name__)
 
+
 @app.route("/", methods=["GET", "POST"])
 def home():
 
@@ -18,20 +19,16 @@ def home():
 
         reasons = analyse_url(url)
 
-        score, level = calculate_risk(
-            reasons
-        )
+        score, level = calculate_risk(reasons)
 
         result = f"""
         <h2>Analysis Result</h2>
 
-        Risk Score:
-        {score}/100
+        Risk Score: {score}/100
 
         <br><br>
 
-        Risk Level:
-        {level}
+        Risk Level: {level}
 
         <br><br>
 
@@ -46,6 +43,7 @@ def home():
         "index.html",
         result=result
     )
+
 
 if __name__ == "__main__":
     app.run(debug=True)
