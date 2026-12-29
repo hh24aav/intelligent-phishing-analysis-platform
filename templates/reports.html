@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+
+{% block title %}Reports | PhishingGuard{% endblock %}
+
+{% block page_title %}Security Reports{% endblock %}
+
+{% block content %}
+
+<div class="welcome-section">
+    <h2>Analysis Reports</h2>
+    <p>
+        Generate downloadable reports of previous phishing analyses.
+    </p>
+</div>
+
+<div class="analysis-panel">
+
+    <h2>Available Reports</h2>
+
+    <p>
+        Reports will include the analysed URL,
+        risk score, classification and analysis date.
+    </p>
+
+    <a href="/history" class="secondary-button">
+        View Scan History
+    </a>
+
+</div>
+
+{% endblock %}

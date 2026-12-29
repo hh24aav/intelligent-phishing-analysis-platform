@@ -11,11 +11,18 @@ from database.database_manager import (
     get_scans
 )
 
+
+# Initialise Flask application
 app = Flask(__name__)
 
-# Initialise database
+
+# Initialise SQLite database
 create_database()
 
+
+# --------------------------------------------------
+# Format analysis results
+# --------------------------------------------------
 
 def format_result(title, score, level, reasons):
 
@@ -38,27 +45,37 @@ def format_result(title, score, level, reasons):
     return f"""
     <h2>{escape(title)}</h2>
 
-    <p><strong>Risk Score:</strong> {score}/100</p>
+    <p>
+        <strong>Risk Score:</strong>
+        {score}/100
+    </p>
 
     <p>
         <strong>Risk Level:</strong>
-        <span style="color:{colour};font-weight:bold">
+        <span style="color:{colour}; font-weight:bold">
             {escape(level)}
         </span>
     </p>
 
     <h3>Indicators Found</h3>
 
-    <ul>{reasons_html}</ul>
+    <ul>
+        {reasons_html}
+    </ul>
 
     <p>
         <small>
-            This is an indicative risk assessment,
-            not a guarantee that a URL is safe or malicious.
+            This is an indicative risk assessment.
+            It does not guarantee that a URL or email
+            is safe or malicious.
         </small>
     </p>
     """
 
+
+# --------------------------------------------------
+# Homepage - URL Analysis
+# --------------------------------------------------
 
 @app.route("/", methods=["GET", "POST"])
 def home():
@@ -73,9 +90,12 @@ def home():
             result = "<p>Please enter a URL.</p>"
 
         else:
+
             reasons = analyse_url(url)
+
             score, level = calculate_risk(reasons)
 
+            # Save analysis to SQLite
             save_scan(url, score, level)
 
             result = format_result(
@@ -91,6 +111,10 @@ def home():
     )
 
 
+# --------------------------------------------------
+# Email Analysis
+# --------------------------------------------------
+
 @app.route("/email", methods=["GET", "POST"])
 def email():
 
@@ -104,14 +128,18 @@ def email():
             result = "<p>Please enter email content.</p>"
 
         else:
+
             reasons, score = analyse_email(email_text)
 
+            # Keep score between 0 and 100
             score = max(0, min(int(score), 100))
 
             if score >= 60:
                 level = "HIGH"
+
             elif score >= 30:
                 level = "MEDIUM"
+
             else:
                 level = "LOW"
 
@@ -128,6 +156,10 @@ def email():
     )
 
 
+# --------------------------------------------------
+# Scan History
+# --------------------------------------------------
+
 @app.route("/history")
 def history():
 
@@ -139,6 +171,10 @@ def history():
     )
 
 
+# --------------------------------------------------
+# Website Analysis
+# --------------------------------------------------
+
 @app.route("/website")
 def website():
 
@@ -148,6 +184,10 @@ def website():
     )
 
 
+# --------------------------------------------------
+# Security Dashboard
+# --------------------------------------------------
+
 @app.route("/dashboard")
 def dashboard():
 
@@ -155,9 +195,21 @@ def dashboard():
 
     statistics = {
         "total": len(scans),
-        "high": sum(1 for scan in scans if scan[3] == "HIGH"),
-        "medium": sum(1 for scan in scans if scan[3] == "MEDIUM"),
-        "low": sum(1 for scan in scans if scan[3] == "LOW")
+
+        "high": sum(
+            1 for scan in scans
+            if scan[3] == "HIGH"
+        ),
+
+        "medium": sum(
+            1 for scan in scans
+            if scan[3] == "MEDIUM"
+        ),
+
+        "low": sum(
+            1 for scan in scans
+            if scan[3] == "LOW"
+        )
     }
 
     return render_template(
@@ -165,6 +217,22 @@ def dashboard():
         statistics=statistics
     )
 
+
+# --------------------------------------------------
+# Security Reports
+# --------------------------------------------------
+
+@app.route("/reports")
+def reports():
+
+    return render_template(
+        "reports.html"
+    )
+
+
+# --------------------------------------------------
+# Run Application
+# --------------------------------------------------
 
 if __name__ == "__main__":
     app.run(debug=True)

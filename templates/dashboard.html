@@ -1,52 +1,50 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
+{% block title %}Dashboard | PhishingGuard{% endblock %}
 
-    <title>Security Dashboard</title>
+{% block page_title %}Security Dashboard{% endblock %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+{% block content %}
 
-<body>
+<div class="welcome-section">
+    <h2>Security Overview</h2>
+    <p>Monitor phishing analysis activity and review risk statistics.</p>
+</div>
 
-<div class="container">
+<div class="stats-grid">
 
-    <h1>Security Dashboard</h1>
-
-    <div class="nav">
-        <a href="/">URL Analysis</a>
-        <a href="/email">Email Analysis</a>
-        <a href="/website">Website Analysis</a>
-        <a href="/history">History</a>
-        <a href="/dashboard">Dashboard</a>
-    </div>
-
-    <h2>Analysis Statistics</h2>
-
-    <div class="card">
+    <div class="stat-card">
         <h3>Total Scans</h3>
-        <p>{{ statistics.total }}</p>
+        <p class="stat-number">{{ statistics.total }}</p>
     </div>
 
-    <div class="card">
+    <div class="stat-card high-risk">
         <h3>High Risk</h3>
-        <p>{{ statistics.high }}</p>
+        <p class="stat-number">{{ statistics.high }}</p>
     </div>
 
-    <div class="card">
+    <div class="stat-card medium-risk">
         <h3>Medium Risk</h3>
-        <p>{{ statistics.medium }}</p>
+        <p class="stat-number">{{ statistics.medium }}</p>
     </div>
 
-    <div class="card">
+    <div class="stat-card low-risk">
         <h3>Low Risk</h3>
-        <p>{{ statistics.low }}</p>
+        <p class="stat-number">{{ statistics.low }}</p>
     </div>
 
 </div>
 
-</body>
-</html>
+<div class="analysis-panel">
+
+    <h2>Quick Actions</h2>
+
+    <div class="quick-actions">
+        <a href="/" class="primary-button">Analyse URL</a>
+        <a href="/email" class="secondary-button">Analyse Email</a>
+        <a href="/history" class="secondary-button">View History</a>
+    </div>
+
+</div>
+
+{% endblock %}

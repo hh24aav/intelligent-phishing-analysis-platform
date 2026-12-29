@@ -1,62 +1,59 @@
-<!DOCTYPE html>
-<html lang="en">
+{% extends "base.html" %}
 
-<head>
-    <meta charset="UTF-8">
+{% block title %}History | PhishingGuard{% endblock %}
 
-    <title>Scan History</title>
+{% block page_title %}Scan History{% endblock %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
-</head>
+{% block content %}
 
-<body>
+<div class="welcome-section">
+    <h2>Previous Analyses</h2>
+    <p>Review previously analysed URLs and their risk assessments.</p>
+</div>
 
-<div class="container">
-
-    <h1>Scan History</h1>
-
-    <div class="nav">
-        <a href="/">URL Analysis</a>
-        <a href="/email">Email Analysis</a>
-        <a href="/website">Website Analysis</a>
-        <a href="/history">History</a>
-        <a href="/dashboard">Dashboard</a>
-    </div>
-
-    <h2>Previous URL Analyses</h2>
+<div class="analysis-panel">
 
     {% if scans %}
 
-    <table border="1" cellpadding="10" cellspacing="0">
+    <div class="table-container">
 
-        <thead>
-            <tr>
-                <th>ID</th>
-                <th>URL</th>
-                <th>Risk Score</th>
-                <th>Risk Level</th>
-                <th>Date</th>
-            </tr>
-        </thead>
+        <table class="history-table">
 
-        <tbody>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>URL</th>
+                    <th>Risk Score</th>
+                    <th>Risk Level</th>
+                    <th>Date</th>
+                </tr>
+            </thead>
 
-            {% for scan in scans %}
+            <tbody>
 
-            <tr>
-                <td>{{ scan[0] }}</td>
-                <td>{{ scan[1] }}</td>
-                <td>{{ scan[2] }}/100</td>
-                <td>{{ scan[3] }}</td>
-                <td>{{ scan[4] }}</td>
-            </tr>
+                {% for scan in scans %}
 
-            {% endfor %}
+                <tr>
+                    <td>{{ scan[0] }}</td>
+                    <td>{{ scan[1] }}</td>
+                    <td>{{ scan[2] }}/100</td>
 
-        </tbody>
+                    <td>
+                        <span class="risk-badge {{ scan[3]|lower }}">
+                            {{ scan[3] }}
+                        </span>
+                    </td>
 
-    </table>
+                    <td>{{ scan[4] }}</td>
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
 
     {% else %}
 
@@ -66,5 +63,4 @@
 
 </div>
 
-</body>
-</html>
+{% endblock %}
