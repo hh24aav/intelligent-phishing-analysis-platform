@@ -1,37 +1,70 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
 
-<title>History</title>
+    <title>Scan History</title>
 
-<link rel="stylesheet"
-href="{{ url_for('static', filename='css/style.css') }}">
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
 <div class="container">
 
-<h1>📜 Scan History</h1>
+    <h1>Scan History</h1>
 
-<div class="nav">
+    <div class="nav">
+        <a href="/">URL Analysis</a>
+        <a href="/email">Email Analysis</a>
+        <a href="/website">Website Analysis</a>
+        <a href="/history">History</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
 
-<a href="/">URL Analysis</a>
-<a href="/email">Email Analysis</a>
-<a href="/website">Website Analysis</a>
-<a href="/history">History</a>
-<a href="/dashboard">Dashboard</a>
+    <h2>Previous URL Analyses</h2>
 
-</div>
+    {% if scans %}
 
-<p>
-Database functionality will be connected next.
-</p>
+    <table border="1" cellpadding="10" cellspacing="0">
+
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>URL</th>
+                <th>Risk Score</th>
+                <th>Risk Level</th>
+                <th>Date</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            {% for scan in scans %}
+
+            <tr>
+                <td>{{ scan[0] }}</td>
+                <td>{{ scan[1] }}</td>
+                <td>{{ scan[2] }}/100</td>
+                <td>{{ scan[3] }}</td>
+                <td>{{ scan[4] }}</td>
+            </tr>
+
+            {% endfor %}
+
+        </tbody>
+
+    </table>
+
+    {% else %}
+
+    <p>No scans have been recorded yet.</p>
+
+    {% endif %}
 
 </div>
 
 </body>
-
 </html>
