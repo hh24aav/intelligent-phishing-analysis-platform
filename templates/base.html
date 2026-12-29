@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>
+        {% block title %}Phishing Analysis Platform{% endblock %}
+    </title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+
+<body>
+
+<div class="app-layout">
+
+    <aside class="sidebar">
+
+        <div class="brand">
+            <h2>PhishingGuard</h2>
+            <p>Security Analysis Platform</p>
+        </div>
+
+        <nav class="sidebar-nav">
+
+            <a href="/" class="{% if request.path == '/' or request.path == '/email' %}active{% endif %}">
+                Analyse
+            </a>
+
+            <a href="/dashboard" class="{% if request.path == '/dashboard' %}active{% endif %}">
+                Dashboard
+            </a>
+
+            <a href="/history" class="{% if request.path == '/history' %}active{% endif %}">
+                History
+            </a>
+
+            <a href="/reports" class="{% if request.path == '/reports' %}active{% endif %}">
+                Reports
+            </a>
+
+        </nav>
+
+        <div class="sidebar-footer">
+            <p>Final Year Project</p>
+            <small>Intelligent Phishing Analysis Platform</small>
+        </div>
+
+    </aside>
+
+    <main class="main-content">
+
+        <header class="topbar">
+            <h1>{% block page_title %}Dashboard{% endblock %}</h1>
+            <span class="status-badge">Local Analysis</span>
+        </header>
+
+        <section class="page-content">
+            {% block content %}{% endblock %}
+        </section>
+
+    </main>
+
+</div>
+
+</body>
+</html>

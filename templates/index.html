@@ -1,62 +1,77 @@
-<!DOCTYPE html>
-<html>
+{% extends "base.html" %}
 
-<head>
+{% block title %}Analyse | PhishingGuard{% endblock %}
 
-    <title>
-        Intelligent Phishing Analysis Platform
-    </title>
+{% block page_title %}Threat Analysis{% endblock %}
 
-    <link rel="stylesheet"
-          href="{{ url_for('static', filename='css/style.css') }}">
+{% block content %}
 
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>
-        🛡️ Intelligent Phishing Analysis Platform
-    </h1>
-
+<div class="welcome-section">
+    <h2>Analyse suspicious content</h2>
     <p>
-        Analyse suspicious URLs for phishing indicators.
+        Investigate potentially malicious URLs and email messages
+        using explainable phishing detection techniques.
     </p>
+</div>
 
-    <div class="nav">
+<div class="analysis-options">
 
-        <a href="/">URL Analysis</a>
-        <a href="/email">Email Analysis</a>
-        <a href="/website">Website Analysis</a>
-        <a href="/history">History</a>
-        <a href="/dashboard">Dashboard</a>
-
+    <div class="option-card">
+        <h3>URL Analysis</h3>
+        <p>
+            Examine suspicious links for phishing indicators,
+            unusual structures and potentially deceptive patterns.
+        </p>
     </div>
 
-    <form method="POST">
+    <div class="option-card">
+        <h3>Email Analysis</h3>
+        <p>
+            Identify suspicious language, urgency indicators
+            and potential credential theft attempts.
+        </p>
 
-        <input
-            type="text"
-            name="url"
-            placeholder="Enter URL"
-            required>
-
-        <button type="submit">
-
-            Analyse
-
-        </button>
-
-    </form>
-
-    <div class="result-box">
-
-        {{ result|safe }}
-
+        <a href="/email" class="secondary-button">
+            Analyse Email
+        </a>
     </div>
 
 </div>
 
-</body>
-</html>
+<div class="analysis-panel">
+
+    <h2>URL Security Analysis</h2>
+
+    <p>
+        Enter a URL below to receive a risk assessment.
+    </p>
+
+    <form method="POST">
+
+        <div class="input-group">
+
+            <input
+                type="text"
+                name="url"
+                placeholder="https://example.com"
+                required>
+
+            <button type="submit" class="primary-button">
+                Analyse URL
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% if result %}
+
+<div class="result-panel">
+    {{ result|safe }}
+</div>
+
+{% endif %}
+
+{% endblock %}
