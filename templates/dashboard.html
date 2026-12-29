@@ -1,42 +1,50 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 
 <head>
+    <meta charset="UTF-8">
 
-<title>Dashboard</title>
+    <title>Security Dashboard</title>
 
-<link rel="stylesheet"
-href="{{ url_for('static', filename='css/style.css') }}">
-
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 
 <body>
 
 <div class="container">
 
-<h1>📊 Dashboard</h1>
+    <h1>Security Dashboard</h1>
 
-<div class="nav">
+    <div class="nav">
+        <a href="/">URL Analysis</a>
+        <a href="/email">Email Analysis</a>
+        <a href="/website">Website Analysis</a>
+        <a href="/history">History</a>
+        <a href="/dashboard">Dashboard</a>
+    </div>
 
-<a href="/">URL Analysis</a>
-<a href="/email">Email Analysis</a>
-<a href="/website">Website Analysis</a>
-<a href="/history">History</a>
-<a href="/dashboard">Dashboard</a>
+    <h2>Analysis Statistics</h2>
 
-</div>
+    <div class="card">
+        <h3>Total Scans</h3>
+        <p>{{ statistics.total }}</p>
+    </div>
 
-<div class="card">
+    <div class="card">
+        <h3>High Risk</h3>
+        <p>{{ statistics.high }}</p>
+    </div>
 
-<p>Total Scans: Coming Soon</p>
+    <div class="card">
+        <h3>Medium Risk</h3>
+        <p>{{ statistics.medium }}</p>
+    </div>
 
-<p>High Risk Scans: Coming Soon</p>
-
-<p>Medium Risk Scans: Coming Soon</p>
-
-<p>Low Risk Scans: Coming Soon</p>
-
-</div>
+    <div class="card">
+        <h3>Low Risk</h3>
+        <p>{{ statistics.low }}</p>
+    </div>
 
 </div>
 

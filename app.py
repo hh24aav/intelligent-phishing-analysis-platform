@@ -1,12 +1,63 @@
-from flask import Flask
-from flask import render_template
-from flask import request
+from flask import Flask, render_template, request
+from markupsafe import escape
 
 from services.url_analyser import analyse_url
 from services.risk_engine import calculate_risk
 from services.email_analyser import analyse_email
 
+from database.database_manager import (
+    create_database,
+    save_scan,
+    get_scans
+)
+
 app = Flask(__name__)
+
+# Initialise database
+create_database()
+
+
+def format_result(title, score, level, reasons):
+
+    colours = {
+        "LOW": "green",
+        "MEDIUM": "orange",
+        "HIGH": "red"
+    }
+
+    colour = colours.get(level, "black")
+
+    if reasons:
+        reasons_html = "".join(
+            f"<li>{escape(reason)}</li>"
+            for reason in reasons
+        )
+    else:
+        reasons_html = "<li>No specific indicators detected.</li>"
+
+    return f"""
+    <h2>{escape(title)}</h2>
+
+    <p><strong>Risk Score:</strong> {score}/100</p>
+
+    <p>
+        <strong>Risk Level:</strong>
+        <span style="color:{colour};font-weight:bold">
+            {escape(level)}
+        </span>
+    </p>
+
+    <h3>Indicators Found</h3>
+
+    <ul>{reasons_html}</ul>
+
+    <p>
+        <small>
+            This is an indicative risk assessment,
+            not a guarantee that a URL is safe or malicious.
+        </small>
+    </p>
+    """
 
 
 @app.route("/", methods=["GET", "POST"])
@@ -16,38 +67,23 @@ def home():
 
     if request.method == "POST":
 
-        url = request.form["url"]
+        url = request.form.get("url", "").strip()
 
-        reasons = analyse_url(url)
+        if not url:
+            result = "<p>Please enter a URL.</p>"
 
-        score, level = calculate_risk(reasons)
+        else:
+            reasons = analyse_url(url)
+            score, level = calculate_risk(reasons)
 
-        colour = "green"
+            save_scan(url, score, level)
 
-        if level == "MEDIUM":
-            colour = "orange"
-
-        elif level == "HIGH":
-            colour = "red"
-
-        result = f"""
-        <h2>URL Analysis Result</h2>
-
-        <p><strong>Risk Score:</strong> {score}/100</p>
-
-        <p>
-            <strong>Risk Level:</strong>
-            <span style='color:{colour};font-weight:bold'>
-                {level}
-            </span>
-        </p>
-
-        <h3>Indicators Found</h3>
-
-        <ul>
-            {''.join([f'<li>{reason}</li>' for reason in reasons])}
-        </ul>
-        """
+            result = format_result(
+                "URL Analysis Result",
+                score,
+                level,
+                reasons
+            )
 
     return render_template(
         "index.html",
@@ -62,47 +98,29 @@ def email():
 
     if request.method == "POST":
 
-        email_text = request.form["email"]
+        email_text = request.form.get("email", "").strip()
 
-        reasons, score = analyse_email(
-            email_text
-        )
-
-        if score >= 60:
-            level = "HIGH"
-
-        elif score >= 30:
-            level = "MEDIUM"
+        if not email_text:
+            result = "<p>Please enter email content.</p>"
 
         else:
-            level = "LOW"
+            reasons, score = analyse_email(email_text)
 
-        colour = "green"
+            score = max(0, min(int(score), 100))
 
-        if level == "MEDIUM":
-            colour = "orange"
+            if score >= 60:
+                level = "HIGH"
+            elif score >= 30:
+                level = "MEDIUM"
+            else:
+                level = "LOW"
 
-        elif level == "HIGH":
-            colour = "red"
-
-        result = f"""
-        <h2>Email Analysis Result</h2>
-
-        <p><strong>Risk Score:</strong> {score}/100</p>
-
-        <p>
-            <strong>Risk Level:</strong>
-            <span style='color:{colour};font-weight:bold'>
-                {level}
-            </span>
-        </p>
-
-        <h3>Indicators Found</h3>
-
-        <ul>
-            {''.join([f'<li>{reason}</li>' for reason in reasons])}
-        </ul>
-        """
+            result = format_result(
+                "Email Analysis Result",
+                score,
+                level,
+                reasons
+            )
 
     return render_template(
         "email_analysis.html",
@@ -113,9 +131,11 @@ def email():
 @app.route("/history")
 def history():
 
+    scans = get_scans()
+
     return render_template(
         "history.html",
-        history_rows=""
+        scans=scans
     )
 
 
@@ -131,8 +151,18 @@ def website():
 @app.route("/dashboard")
 def dashboard():
 
+    scans = get_scans()
+
+    statistics = {
+        "total": len(scans),
+        "high": sum(1 for scan in scans if scan[3] == "HIGH"),
+        "medium": sum(1 for scan in scans if scan[3] == "MEDIUM"),
+        "low": sum(1 for scan in scans if scan[3] == "LOW")
+    }
+
     return render_template(
-        "dashboard.html"
+        "dashboard.html",
+        statistics=statistics
     )
 
 
